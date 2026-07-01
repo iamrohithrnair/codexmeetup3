@@ -201,7 +201,7 @@ export default function Home() {
               <h2>Invoices</h2>
               <p>Add manually or extract with Docling OCR.</p>
             </div>
-            <button className="btn secondary" onClick={() => setForm(newInvoice())}>New invoice</button>
+            <button className="btn magenta" onClick={() => setForm(newInvoice())}>New invoice</button>
           </div>
 
           <div className="table">
@@ -240,7 +240,7 @@ export default function Home() {
           </label>
           <div className="actions vertical">
             <button className="btn primary" disabled={Boolean(busy)} onClick={saveSettings}>Save schedule</button>
-            <button className="btn secondary" disabled={Boolean(busy)} onClick={runScheduler}>Run check now</button>
+            <button className="btn cyan" disabled={Boolean(busy)} onClick={runScheduler}>Run check now</button>
           </div>
         </aside>
 
@@ -250,7 +250,7 @@ export default function Home() {
               <h2>Invoice details</h2>
               <p>{active ? `Editing ${active.number}` : "Create a follow-up target."}</p>
             </div>
-            <label className="upload">
+            <label className="upload warning">
               {busy === "extract" ? "Extracting..." : "Upload invoice"}
               <input accept=".pdf,.png,.jpg,.jpeg,.txt" disabled={Boolean(busy)} type="file" onChange={(event) => event.target.files?.[0] && uploadInvoice(event.target.files[0])} />
             </label>
@@ -269,8 +269,8 @@ export default function Home() {
 
           <div className="actions">
             <button className="btn primary" disabled={Boolean(busy)} onClick={saveInvoice}>{busy === "save" ? "Saving..." : "Save invoice"}</button>
-            <button className="btn secondary" disabled={Boolean(busy) || !form.id} onClick={() => action("/api/trigger-call", "call")}>Trigger call</button>
-            <button className="btn secondary" disabled={Boolean(busy) || !form.id} onClick={() => action("/api/trigger-whatsapp", "whatsapp")}>Send follow-up</button>
+            <button className="btn success" disabled={Boolean(busy) || !form.id} onClick={() => action("/api/trigger-call", "call")}>Trigger call</button>
+            <button className="btn danger" disabled={Boolean(busy) || !form.id} onClick={() => action("/api/trigger-whatsapp", "whatsapp")}>Send follow-up</button>
           </div>
           <p className="message" role="status" aria-live="polite">{message}</p>
         </section>
