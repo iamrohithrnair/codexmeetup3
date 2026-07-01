@@ -1,0 +1,9 @@
+.env
+.env*.local
+.codex
+.next
+node_modules
+logs.json
+invoices.json
+settings.json
+npm-debug.log*
